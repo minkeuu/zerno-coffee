@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f5eeda;
+  --color-card: #fbf6ea;
+  --color-ink: #221410;
+  --color-ink-soft: #5f5145;
+  --color-orange: #e8622a;
+  --color-orange-deep: #c74e1d;
+  --color-espresso: #241511;
+  --color-roast: #1a0f0b;
+  --color-wine: #6e2233;
+  --color-mustard: #f2a33a;
+  --color-leaf: #3f6639;
+  --color-cherry: #c02f21;
+  --color-kraft: #c9ae83;
+  --color-kraft-dark: #b39669;
+  --color-line: #d8cdb4;
+
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+  --font-body: "Golos Text", "Segoe UI", sans-serif;
+  --font-hand: "Caveat", cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cream text-ink font-body antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background: #e8622a;
+  color: #221410;
+}
+
+:focus-visible {
+  outline: 3px solid #e8622a;
+  outline-offset: 2px;
+}
+
+/* ---- motion: два семейства ----
+   1) one-shot load: пачки «приземляются», печать печатается
+   2) state: hover-переходы, drawer                                    */
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 34s linear infinite;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 34s linear infinite;
+}
+
+/* пачки приземляются по очереди */
+@keyframes bag-in {
+  0% {
+    opacity: 0;
+    transform: translateY(26px) rotate(var(--bag-rot, 0deg)) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--bag-rot, 0deg)) scale(1);
+  }
+}
+
+.bag-in {
+  animation: bag-in 0.65s cubic-bezier(0.2, 0.85, 0.3, 1.1) both;
+}
+
+/* печать-бейдж «впечатывается» */
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.4) rotate(-14deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.97) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.stamp-in {
+  animation: stamp-in 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) 0.9s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-spin-slow,
+  .bag-in,
+  .stamp-in {
+    animation: none;
+  }
+  .bag-in,
+  .stamp-in {
+    opacity: 1;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
